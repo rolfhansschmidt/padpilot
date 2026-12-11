@@ -1,0 +1,18 @@
+[Unit]
+Description=Globally shared web textarea
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=shared-pad
+ExecStart=/opt/shared-pad/bin/shared-pad
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
